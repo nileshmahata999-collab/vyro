@@ -1,5 +1,7 @@
 
 import { useEffect, useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
+import Admin from './pages/Admin'
 import { supabase } from './lib/supabase'
 import Auth from './pages/Auth'
 import Addresses from './pages/Addresses'
@@ -219,7 +221,7 @@ type SavedAddress = {
   is_default: boolean
 }
 
-function App() {
+function Storefront() {
   const [cartItems, setCartItems] = useState<CartItem[]>([])
   const [wishlist, setWishlist] = useState<number[]>([])
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -2355,6 +2357,16 @@ function App() {
         </div>
       </footer>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Storefront />} />
+      <Route path="/admin" element={<Admin />} />
+      <Route path="*" element={<Storefront />} />
+    </Routes>
   )
 }
 
